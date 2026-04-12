@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serenity — AI Burnout Prevention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="brand">
+      <div class="brand-icon">🌿</div>
+      <div class="brand-name">Sere<span>nity</span></div>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-btn" title="Notifications">
+        🔔<div class="notif-dot"></div>
+      </div>
+      <div class="nav-btn" title="Help">❓</div>
+      <div class="avatar" title="Arjun S.">AS</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="nav-section">Main</div>
+    <a class="nav-item active" onclick="showPage('dashboard', this)">
+      <span class="nav-icon">📊</span> Dashboard
+    </a>
+    <a class="nav-item" onclick="showPage('checkin', this)">
+      <span class="nav-icon">📝</span> Daily Check-In
+    </a>
+    <a class="nav-item" onclick="showPage('report', this)">
+      <span class="nav-icon">📋</span> Daily Report
+    </a>
+    <a class="nav-item" onclick="showPage('monthly', this)">
+      <span class="nav-icon">📅</span> Monthly Analysis
+    </a>
+
+    <div class="nav-section">Support</div>
+    <a class="nav-item" onclick="showPage('chat', this)">
+      <span class="nav-icon">💬</span> AI Chatbot
+    </a>
+    <a class="nav-item" onclick="showPage('settings', this)">
+      <span class="nav-icon">⚙️</span> Settings
+    </a>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar">AS</div>
+        <div class="user-card-info">
+          <div class="user-card-name">Arjun Sharma</div>
+          <div class="user-card-role">3rd Year · CS</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div id="dashboard" class="page active">
+      <div class="page-title">Good Morning, Arjun 🌤</div>
+      <div class="page-sub">Thursday, 19 March 2026 · Here's your wellness overview</div>
+
+      <div class="grid-hero">
+        <div class="card score-card">
+          <div class="card-title">Today's Burnout Score</div>
+          <div class="score-ring-wrap">
+            <div class="ring-container">
+              <svg viewBox="0 0 140 140" width="160" height="160">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f7b84f"/>
+                    <stop offset="100%" stop-color="#f76f8e"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="70" cy="70" r="65"/>
+                <circle class="ring-fg" cx="70" cy="70" r="65"/>
+              </svg>
+              <div class="ring-text">
+                <div class="ring-score">68</div>
+                <div class="ring-label">/ 100</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center">
+            <div class="score-status">Medium Stress</div>
+          </div>
+          <div class="ai-msg">
+            🤖 <strong>AI Insight:</strong> Your stress is slightly elevated today. Consider taking a 10-minute break and doing some light stretching.
+          </div>
+          <div class="score-meta">
+            <div class="meta-item">
+              <div class="meta-icon">😴</div>
+              <div class="meta-val">5.5 hrs</div>
+              <div class="meta-lab">Sleep</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon">📚</div>
+              <div class="meta-val">7.2 hrs</div>
+              <div class="meta-lab">Study</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-icon">😐</div>
+              <div class="meta-val">Neutral</div>
+              <div class="meta-lab">Mood</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Burnout Trend — Last 7 Days</div>
+          <div class="chart-area">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:20px">
+        <div class="behavior-card">
+          <div class="bh-top">
+            <div class="bh-icon" style="background:var(--blue-light)">😴</div>
+            <div>
+              <div class="bh-title">Sleep Score</div>
+              <div class="bh-sub">Last 7 nights average</div>
+            </div>
+          </div>
+          <div class="bh-val" style="color:var(--amber)">55<small style="font-size:.9rem">/100</small></div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:55%;background:linear-gradient(90deg,var(--blue),var(--amber))"></div>
+          </div>
+        </div>
+
+        <div class="behavior-card">
+          <div class="bh-top">
+            <div class="bh-icon" style="background:var(--purple-light)">📚</div>
+            <div>
+              <div class="bh-title">Study Balance</div>
+              <div class="bh-sub">Optimal vs actual hours</div>
+            </div>
+          </div>
+          <div class="bh-val" style="color:var(--rose)">38<small style="font-size:.9rem">/100</small></div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:38%;background:linear-gradient(90deg,var(--purple),var(--rose))"></div>
+          </div>
+        </div>
+
+        <div class="behavior-card">
+          <div class="bh-top">
+            <div class="bh-icon" style="background:var(--mint-light)">🧠</div>
+            <div>
+              <div class="bh-title">Mental Health</div>
+              <div class="bh-sub">Mood & stress index</div>
+            </div>
+          </div>
+          <div class="bh-val" style="color:var(--mint)">72<small style="font-size:.9rem">/100</small></div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:72%;background:linear-gradient(90deg,var(--mint),var(--blue))"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">AI Feedback & Insights</div>
+
+          <div class="insight-item">
+            <div class="insight-icon" style="background:var(--rose-light)">⚠️</div>
+            <div class="insight-body">
+              <div class="insight-title">Insufficient Sleep Detected</div>
+              <div class="insight-desc">You're averaging 5.5 hours — below the recommended 7–8 hours for cognitive performance.</div>
+            </div>
+            <div class="insight-badge" style="background:var(--rose-light);color:#c0002a">High Risk</div>
+          </div>
+
+          <div class="insight-item">
+            <div class="insight-icon" style="background:var(--amber-light)">📖</div>
+            <div class="insight-body">
+              <div class="insight-title">Study Hours Too High</div>
+              <div class="insight-desc">7+ hours of continuous study detected. Take a 20-min break every 2 hours using the Pomodoro method.</div>
+            </div>
+            <div class="insight-badge" style="background:var(--amber-light);color:#a06000">Medium</div>
+          </div>
+
+          <div class="insight-item">
+            <div class="insight-icon" style="background:var(--mint-light)">💧</div>
+            <div class="insight-body">
+              <div class="insight-title">Hydration Reminder</div>
+              <div class="insight-desc">Low hydration levels can increase fatigue. Aim for 2.5L of water daily.</div>
+            </div>
+            <div class="insight-badge" style="background:var(--mint-light);color:#007a58">Low Risk</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Wellness Suggestions</div>
+          <div class="grid-2" style="margin-bottom:0;gap:10px">
+            <div class="tip-card">
+              <div class="tip-emoji">🧘</div>
+              <div class="tip-title">5-Min Meditation</div>
+              <div class="tip-text">Box breathing: inhale 4s, hold 4s, exhale 4s. Reduces cortisol instantly.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-emoji">🌬</div>
+              <div class="tip-title">Breathing Exercise</div>
+              <div class="tip-text">4-7-8 breathing technique for stress relief before an exam or deadline.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-emoji">🚶</div>
+              <div class="tip-title">Walk Break</div>
+              <div class="tip-text">A 10-minute walk improves focus by 30% and releases mood-boosting endorphins.</div>
+            </div>
+            <div class="tip-card">
+              <div class="tip-emoji">📵</div>
+              <div class="tip-title">Digital Detox</div>
+              <div class="tip-text">Avoid screens 45 minutes before bedtime to improve melatonin and sleep depth.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="pred-card">
+          <div class="pred-arrow">📈</div>
+          <div class="pred-title">AI Burnout Prediction</div>
+          <div class="pred-text">Based on your current sleep deficit and study load, your stress level is likely to <strong>increase by ~15%</strong> over the next 7 days if current patterns continue. Exam week may push you into the high-risk zone.</div>
+          <div class="pred-meter">
+            <div class="pred-meter-fill"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.75rem;color:var(--text2)">
+            <span>Current: 68</span>
+            <span>Predicted: ~78 next week</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card" style="padding:18px">
+            <div class="card-title">How are you feeling today?</div>
+            <div class="mood-grid">
+              <div class="mood-btn" onclick="selectMood(this)">😄<span>Happy</span></div>
+              <div class="mood-btn selected" onclick="selectMood(this)">😐<span>Neutral</span></div>
+              <div class="mood-btn" onclick="selectMood(this)">😔<span>Sad</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
+            <div class="card-title">Smart Reminders</div>
+            <div class="reminder-item">
+              <div class="reminder-icon" style="background:var(--blue-light)">🌙</div>
+              <div class="reminder-body">
+                <div class="reminder-title">Sleep Time</div>
+                <div class="reminder-time">Tonight at 10:30 PM</div>
+              </div>
+              <div class="reminder-check" onclick="toggleCheck(this)"></div>
+            </div>
+            <div class="reminder-item">
+              <div class="reminder-icon" style="background:var(--amber-light)">☕</div>
+              <div class="reminder-body">
+                <div class="reminder-title">Study Break</div>
+                <div class="reminder-time">Every 2 hours</div>
+              </div>
+              <div class="reminder-check done" onclick="toggleCheck(this)">✓</div>
+            </div>
+            <div class="reminder-item">
+              <div class="reminder-icon" style="background:var(--mint-light)">💧</div>
+              <div class="reminder-body">
+                <div class="reminder-title">Hydration Check</div>
+                <div class="reminder-time">Every 90 minutes</div>
+              </div>
+              <div class="reminder-check" onclick="toggleCheck(this)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="checkin" class="page">
+      <div class="page-title">Daily Check-In</div>
+      <div class="page-sub">Enter your daily wellness and academic details</div>
+
+      <div class="card">
+        <div class="card-title">Add Daily Data</div>
+
+        <form id="wellnessForm" class="wellness-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="sleepHours">Sleep Hours</label>
+              <input type="number" id="sleepHours" placeholder="e.g. 6.5" min="0" max="24" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="studyHours">Study Hours</label>
+              <input type="number" id="studyHours" placeholder="e.g. 7" min="0" max="24" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="mood">Mood</label>
+              <select id="mood" required>
+                <option value="">Select mood</option>
+                <option value="happy">Happy</option>
+                <option value="neutral">Neutral</option>
+                <option value="sad">Sad</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="waterIntake">Water Intake (Liters)</label>
+              <input type="number" id="waterIntake" placeholder="e.g. 2.5" min="0" max="10" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="exerciseMinutes">Exercise Minutes</label>
+              <input type="number" id="exerciseMinutes" placeholder="e.g. 30" min="0" max="300">
+            </div>
+
+            <div class="form-group">
+              <label for="screenTime">Screen Time (Hours)</label>
+              <input type="number" id="screenTime" placeholder="e.g. 4" min="0" max="24" step="0.1">
+            </div>
+
+            <div class="form-group">
+              <label for="stressLevel">Stress Level (1 to 10)</label>
+              <input type="range" id="stressLevel" min="1" max="10" value="5" oninput="document.getElementById('stressValue').textContent=this.value">
+              <div class="range-value">Selected: <span id="stressValue">5</span></div>
+            </div>
+
+            <div class="form-group">
+              <label for="academicPressure">Academic Pressure</label>
+              <select id="academicPressure">
+                <option value="">Select</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Save Daily Data</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="report" class="page">
+      <div class="page-title">Daily Report</div>
+      <div class="page-sub">Detailed breakdown for today · March 19, 2026</div>
+
+      <div class="grid-3">
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--amber)">68</div>
+          <div class="stat-label">Burnout Score</div>
+          <div class="stat-badge" style="background:var(--amber-light);color:#a06000">↑ +5 from yesterday</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--rose)">5.5h</div>
+          <div class="stat-label">Sleep Duration</div>
+          <div class="stat-badge" style="background:var(--rose-light);color:#c0002a">Below target</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--blue)">7.2h</div>
+          <div class="stat-label">Study Hours</div>
+          <div class="stat-badge" style="background:var(--amber-light);color:#a06000">Slightly high</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Today's Detailed Breakdown</div>
+        <div class="chart-area" style="height:180px">
+          <canvas id="reportChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card">
+          <div class="card-title">What Went Well ✅</div>
+          <div class="insight-item">
+            <div class="insight-icon" style="background:var(--mint-light)">✅</div>
+            <div class="insight-body">
+              <div class="insight-title">Regular Water Intake</div>
+              <div class="insight-desc">You drank 2.2L of water today. Great hydration habit!</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="insight-icon" style="background:var(--mint-light)">✅</div>
+            <div class="insight-body">
+              <div class="insight-title">Meditation Session</div>
+              <div class="insight-desc">Completed a 10-minute morning meditation. Keep it up!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Areas to Improve ⚠️</div>
+          <div class="insight-item">
+            <div class="insight-icon" style="background:var(--rose-light)">😴</div>
+            <div class="insight-body">
+              <div class="insight-title">Sleep Deficit</div>
+              <div class="insight-desc">Try to sleep 30 minutes earlier tonight to recover.</div>
+            </div>
+          </div>
+          <div class="insight-item">
+            <div class="insight-icon" style="background:var(--amber-light)">📱</div>
+            <div class="insight-body">
+              <div class="insight-title">Phone Screen Time</div>
+              <div class="insight-desc">3.4 hours on phone today. Consider a 1-hour reduction.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="monthly" class="page">
+      <div class="page-title">Monthly Analysis</div>
+      <div class="page-sub">March 2026 · Full overview and trends</div>
+
+      <div class="grid-3">
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--amber)">61</div>
+          <div class="stat-label">Avg Burnout Score</div>
+          <div class="stat-badge" style="background:var(--amber-light);color:#a06000">↑ Moderate Risk</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--rose)">8</div>
+          <div class="stat-label">High Stress Days</div>
+          <div class="stat-badge" style="background:var(--rose-light);color:#c0002a">↑ +3 from Feb</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--mint)">12</div>
+          <div class="stat-label">Wellness Streaks</div>
+          <div class="stat-badge" style="background:var(--mint-light);color:#007a58">🔥 Best month!</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monthly Trend</div>
+        <div class="view-toggle">
+          <div class="view-btn active" onclick="toggleView(this,'weekly')">Weekly</div>
+          <div class="view-btn" onclick="toggleView(this,'monthly')">Monthly</div>
+        </div>
+        <div class="chart-area" style="height:220px">
+          <canvas id="monthChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-title">Pattern Insights</div>
+        <p style="font-size:.88rem;color:var(--text2);margin-bottom:12px">AI has detected the following recurring patterns in your burnout data:</p>
+        <div>
+          <span class="pattern-chip">📅 High stress during exam weeks</span>
+          <span class="pattern-chip">😴 Sleep drops before deadlines</span>
+          <span class="pattern-chip">📉 Better on weekends</span>
+          <span class="pattern-chip">🌧 Lower mood on rainy days</span>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <button class="download-btn" onclick="alert('PDF report generation feature — connect to backend!')">
+          📄 Download PDF Report
+        </button>
+      </div>
+    </div>
+
+    <div id="chat" class="page">
+      <div class="page-title">AI Wellness Assistant</div>
+      <div class="page-sub">Chat with Seren — your personal mental health companion</div>
+
+      <div class="chat-wrap">
+        <div class="chat-header">
+          <div class="bot-avatar">🤖</div>
+          <div>
+            <div style="font-weight:600;font-size:.95rem">Seren AI</div>
+            <div class="bot-status">Online · Always here for you</div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            <div class="msg-bubble">Hi Arjun! 👋 I'm Seren, your AI wellness companion. I can see your burnout score is at 68 today. How are you feeling? I'm here to help and support you.</div>
+            <div class="msg-time">9:01 AM</div>
+          </div>
+          <div class="msg user">
+            <div class="msg-bubble">I feel really stressed about my upcoming exams.</div>
+            <div class="msg-time">9:03 AM</div>
+          </div>
+          <div class="msg bot">
+            <div class="msg-bubble">I understand — exam pressure can be overwhelming. 💙 First, take a slow deep breath with me. Breathe in for 4 counts, hold for 4, and exhale for 4.<br><br>A few things that can help right now:<br>• Break study sessions into 45-min focused blocks<br>• Write down your top 3 priorities for today<br>• Drink a glass of water — you tend to forget!<br><br>You've handled tough periods before. You've got this! 🌟</div>
+            <div class="msg-time">9:03 AM</div>
+          </div>
+        </div>
+
+        <div class="quick-replies">
+          <div class="quick-pill" onclick="sendQuick('I can\\'t focus today')">😵 Can't focus</div>
+          <div class="quick-pill" onclick="sendQuick('Give me a breathing exercise')">🌬 Breathing tips</div>
+          <div class="quick-pill" onclick="sendQuick('How do I sleep better?')">😴 Sleep tips</div>
+          <div class="quick-pill" onclick="sendQuick('I feel anxious')">😰 Feeling anxious</div>
+        </div>
+
+        <div class="chat-input-wrap">
+          <input class="chat-input" id="chatInput" placeholder="Type how you're feeling…" onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="chat-send" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings" class="page">
+      <div class="page-title">Settings</div>
+      <div class="page-sub">Customize your Serenity experience</div>
+
+      <div class="card">
+        <div class="card-heading">Notifications</div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Daily Burnout Alerts</div>
+            <div class="setting-desc">Get notified when your score crosses 70</div>
+          </div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Sleep Reminder</div>
+            <div class="setting-desc">Reminder 30 minutes before bedtime</div>
+          </div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Break Reminders</div>
+            <div class="setting-desc">Pomodoro-style breaks every 90 minutes</div>
+          </div>
+          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Weekly Report Email</div>
+            <div class="setting-desc">Receive PDF analysis every Sunday</div>
+          </div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-heading">Privacy & Data</div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Anonymous Mode</div>
+            <div class="setting-desc">Data is anonymized before AI processing</div>
+          </div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Share with Counselor</div>
+            <div class="setting-desc">Allow campus counselor to view your reports</div>
+          </div>
+          <div class="toggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-heading">AI Preferences</div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Empathetic Tone</div>
+            <div class="setting-desc">AI uses warm, supportive language (recommended)</div>
+          </div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Proactive Suggestions</div>
+            <div class="setting-desc">AI suggests wellness tips without being asked</div>
+          </div>
+          <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bn-item active" onclick="showPage('dashboard', null, this)">
+      <div class="bn-icon">📊</div><div class="bn-label">Dashboard</div>
+    </div>
+    <div class="bn-item" onclick="showPage('checkin', null, this)">
+      <div class="bn-icon">📝</div><div class="bn-label">Check-In</div>
+    </div>
+    <div class="bn-item" onclick="showPage('report', null, this)">
+      <div class="bn-icon">📋</div><div class="bn-label">Report</div>
+    </div>
+    <div class="bn-item" onclick="showPage('monthly', null, this)">
+      <div class="bn-icon">📅</div><div class="bn-label">Monthly</div>
+    </div>
+    <div class="bn-item" onclick="showPage('chat', null, this)">
+      <div class="bn-icon">💬</div><div class="bn-label">Chat</div>
+    </div>
+    <div class="bn-item" onclick="showPage('settings', null, this)">
+      <div class="bn-icon">⚙️</div><div class="bn-label">Settings</div>
+    </div>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
